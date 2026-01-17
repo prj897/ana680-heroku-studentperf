@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Student Performance Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Predict a Student's Race/Ethnicity</h1>
+      <p class="sub">Enter math, reading, and writing scores (0–100). The model predicts <strong>{{ target_name }}</strong>.</p>
+
+      <form method="POST" class="card">
+        <div class="grid">
+          <label>
+            Math score
+            <input name="math_score" type="number" min="0" max="100" step="1" required />
+          </label>
+          <label>
+            Reading score
+            <input name="reading_score" type="number" min="0" max="100" step="1" required />
+          </label>
+          <label>
+            Writing score
+            <input name="writing_score" type="number" min="0" max="100" step="1" required />
+          </label>
+        </div>
+
+        <button type="submit">Predict</button>
+      </form>
+
+      {% if prediction %}
+        <div class="result ok">
+          <div class="label">Prediction</div>
+          <div class="value">{{ prediction }}</div>
+        </div>
+      {% endif %}
+
+      {% if error %}
+        <div class="result err">
+          <div class="label">Error</div>
+          <div class="value">{{ error }}</div>
+        </div>
+      {% endif %}
+
+      <footer>
+        <small>ANA 680 • Flask + scikit-learn • Deployed on Heroku</small>
+      </footer>
+    </div>
+  </body>
+</html>
